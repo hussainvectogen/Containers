@@ -1,16 +1,16 @@
 {
-  "name": "@hussaintmg/containers",
+  "name": "@hussainvectogen/containers",
   "version": "1.0.0",
   "description": "Polymorphic React & Next.js Container component featuring 130 visual variants (Liquid Glass 3D, Plasma, Neon Cyber, Claymorphism, Neomorphism, Minimal Clean, Soft UI), 7 geometric SVG structures, GSAP animations, and scoped styling options.",
   "license": "MIT",
-  "author": "hussaintmg <hussaintmerng@gmail.com>",
+  "author": "hussainvectogen <hussaintmerng@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hussaintmg/Containers.git"
+    "url": "git+https://github.com/hussainvectogen/Containers.git"
   },
-  "homepage": "https://github.com/hussaintmg/Containers#readme",
+  "homepage": "https://github.com/hussainvectogen/Containers#readme",
   "bugs": {
-    "url": "https://github.com/hussaintmg/Containers/issues"
+    "url": "https://github.com/hussainvectogen/Containers/issues"
   },
   "keywords": [
     "react",

@@ -111,4 +111,4 @@ if (fs.existsSync(extractedCssMapPath)) {
   fs.rmSync(extractedCssMapPath, { force: true });
 }
 
-console.log("Built @hussaintmg/containers cleanly into ./dist");
+console.log("Built @hussainvectogen/containers cleanly into ./dist");

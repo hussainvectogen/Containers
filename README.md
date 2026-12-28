@@ -1,4 +1,4 @@
-# @hussaintmg/containers
+# @hussainvectogen/containers
 
 A polymorphic, customizable React and Next.js Container component featuring **130 visual variants** across **7 design families**, **7 geometric SVG structures**, **3D optical Liquid Glass**, **GSAP timeline and ScrollTrigger animations**, **particle effects**, **light/dark theme switching**, and **scoped styling overrides**.
 
@@ -6,7 +6,7 @@ A polymorphic, customizable React and Next.js Container component featuring **13
 
 ## 1. Introduction
 
-`@hussaintmg/containers` provides a single declarative `<Container>` component that decouples **surface visual theme** (`variant`), **outer geometric silhouette** (`structure`), **entrance/scroll/loop motion** (`animations`), and **scoped CSS overrides** (`variantOptions`, `containerStyle`, `innerStyle`).
+`@hussainvectogen/containers` provides a single declarative `<Container>` component that decouples **surface visual theme** (`variant`), **outer geometric silhouette** (`structure`), **entrance/scroll/loop motion** (`animations`), and **scoped CSS overrides** (`variantOptions`, `containerStyle`, `innerStyle`).
 
 It works out of the box in **React 18**, **React 19**, **Next.js App Router**, **Next.js Pages Router**, **TypeScript**, and **JavaScript** without requiring consumers to configure internal `@/` path aliases.
 
@@ -36,15 +36,15 @@ It works out of the box in **React 18**, **React 19**, **Next.js App Router**, *
 ## 3. Installation
 
 ```bash
-npm install @hussaintmg/containers
+npm install @hussainvectogen/containers
 ```
 
 Or using `yarn` / `pnpm`:
 
 ```bash
-yarn add @hussaintmg/containers
+yarn add @hussainvectogen/containers
 # or
-pnpm add @hussaintmg/containers
+pnpm add @hussainvectogen/containers
 ```
 
 `gsap` and `@gsap/react` are installed automatically as dependencies. Make sure `react` (and `react-dom` in browser/SSR apps) is installed in your project.
@@ -52,29 +52,29 @@ pnpm add @hussaintmg/containers
 Import the compiled stylesheet once in your app entry or layout:
 
 ```ts
-import "@hussaintmg/containers/styles.css";
+import "@hussainvectogen/containers/styles.css";
 ```
 
 ---
 
 ## 4. Requirements and Compatibility
 
-| Requirement | Supported Versions / Targets |
-| --- | --- |
-| React | `^18.0.0 \|\| ^19.0.0` (peer dependency; externalized, not bundled) |
-| React DOM | `^18.0.0 \|\| ^19.0.0` (optional peer dependency) |
-| Next.js | App Router (`"use client"` included in bundle banner) & Pages Router |
-| Module Systems | ESM (`import`) & CommonJS (`require`) |
-| Languages | TypeScript (`.d.ts` & `.d.cts` included) & JavaScript |
-| Node.js | `>= 18.0.0` |
+| Requirement    | Supported Versions / Targets                                         |
+| -------------- | -------------------------------------------------------------------- |
+| React          | `^18.0.0 \|\| ^19.0.0` (peer dependency; externalized, not bundled)  |
+| React DOM      | `^18.0.0 \|\| ^19.0.0` (optional peer dependency)                    |
+| Next.js        | App Router (`"use client"` included in bundle banner) & Pages Router |
+| Module Systems | ESM (`import`) & CommonJS (`require`)                                |
+| Languages      | TypeScript (`.d.ts` & `.d.cts` included) & JavaScript                |
+| Node.js        | `>= 18.0.0`                                                          |
 
 ---
 
 ## 5. Basic Usage
 
 ```tsx
-import { Container } from "@hussaintmg/containers";
-import "@hussaintmg/containers/styles.css";
+import { Container } from "@hussainvectogen/containers";
+import "@hussainvectogen/containers/styles.css";
 
 export function Example() {
   return (
@@ -88,33 +88,35 @@ export function Example() {
 Both named and default imports are supported:
 
 ```tsx
-import Container, { Container as NamedContainer } from "@hussaintmg/containers";
+import Container, {
+  Container as NamedContainer,
+} from "@hussainvectogen/containers";
 ```
 
 ---
 
 ## 6. All Available Container Props
 
-All props match `ContainerProps` exported from `@hussaintmg/containers`:
+All props match `ContainerProps` exported from `@hussainvectogen/containers`:
 
-| Prop | Type | Default Behavior | Description |
-| --- | --- | --- | --- |
-| `children` | `ReactNode` | `undefined` | Content rendered inside the container. |
-| `structure` | `Structure` (`"simple" \| "amoeba" \| "stepped" \| "tab-tick" \| "chamfer" \| "wave" \| "scoop"`) | `"simple"` | Outer geometric silhouette of the container. |
-| `variant` | `Variant` (130 preset keys, e.g. `"liquid-glass-1"`) | `"soft-ui-1"` | Visual aesthetic preset family and index. |
-| `theme` | `"light" \| "dark"` | `"light"` | Active visual color theme. |
-| `isThemeToggle` | `boolean` | `false` | Enables built-in light/dark toggle control on the container. |
-| `scale` | `number` (`0.5` – `2.5`) | `1` | Scales the visual container shell/frame around unscaled `1:1` children. |
-| `className` | `string` | `""` | Additional CSS/Tailwind classes applied to the container element. |
-| `containerStyle` | `OuterStyle \| Themed<OuterStyle>` | `undefined` | Outer wrapper layout/spacing/border styles (`width`, `height`, `margin`, `borderRadius`, etc.). |
-| `innerStyle` | `InnerStyle \| Themed<InnerStyle>` | `undefined` | Inner surface layout/alignment/visual styles (`display`, `flexDirection`, `gap`, `padding`, etc.). |
-| `variantOptions` | `ThemedVariantOptions` | `undefined` | Scoped CSS customization for `background`, `border`, `glow`, `hover`, `active`, `before`, `after`, `animation`, and `plasma`. |
-| `structureOptions` | `StructureOptions` | `defaultStructureOptions` | Per-structure geometric parameters (`simple`, `amoeba`, `stepped`, `tab-tick`, `chamfer`, `wave`, `scoop`). |
-| `liquidGlassSettings` | `DeepPartial<LiquidGlassSettings>` | Variant preset merged with `defaultGlassSettings` | Fine-grained 3D optical overrides for `liquid-glass-*` variants (`glass`, `lighting`, `fog`, `edge`, `depth`). |
-| `animations` | `CentralAnimations` (`AnimationInput[]`) | `undefined` | Array of GSAP entrance, loop, scroll-triggered, layer, or particle animations. |
-| `isLoading` | `boolean` | `undefined` | Explicitly controls whether the loading overlay/state is active. |
-| `defaultLoadingTime` | `number` | Variant-specific default | Declared on `ContainerProps` for custom loading duration configuration. |
-| `LoadingTemplate` | `ReactNode` | `undefined` | Custom loading UI rendered while loading is active. |
+| Prop                  | Type                                                                                              | Default Behavior                                  | Description                                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `children`            | `ReactNode`                                                                                       | `undefined`                                       | Content rendered inside the container.                                                                                        |
+| `structure`           | `Structure` (`"simple" \| "amoeba" \| "stepped" \| "tab-tick" \| "chamfer" \| "wave" \| "scoop"`) | `"simple"`                                        | Outer geometric silhouette of the container.                                                                                  |
+| `variant`             | `Variant` (130 preset keys, e.g. `"liquid-glass-1"`)                                              | `"soft-ui-1"`                                     | Visual aesthetic preset family and index.                                                                                     |
+| `theme`               | `"light" \| "dark"`                                                                               | `"light"`                                         | Active visual color theme.                                                                                                    |
+| `isThemeToggle`       | `boolean`                                                                                         | `false`                                           | Enables built-in light/dark toggle control on the container.                                                                  |
+| `scale`               | `number` (`0.5` – `2.5`)                                                                          | `1`                                               | Scales the visual container shell/frame around unscaled `1:1` children.                                                       |
+| `className`           | `string`                                                                                          | `""`                                              | Additional CSS/Tailwind classes applied to the container element.                                                             |
+| `containerStyle`      | `OuterStyle \| Themed<OuterStyle>`                                                                | `undefined`                                       | Outer wrapper layout/spacing/border styles (`width`, `height`, `margin`, `borderRadius`, etc.).                               |
+| `innerStyle`          | `InnerStyle \| Themed<InnerStyle>`                                                                | `undefined`                                       | Inner surface layout/alignment/visual styles (`display`, `flexDirection`, `gap`, `padding`, etc.).                            |
+| `variantOptions`      | `ThemedVariantOptions`                                                                            | `undefined`                                       | Scoped CSS customization for `background`, `border`, `glow`, `hover`, `active`, `before`, `after`, `animation`, and `plasma`. |
+| `structureOptions`    | `StructureOptions`                                                                                | `defaultStructureOptions`                         | Per-structure geometric parameters (`simple`, `amoeba`, `stepped`, `tab-tick`, `chamfer`, `wave`, `scoop`).                   |
+| `liquidGlassSettings` | `DeepPartial<LiquidGlassSettings>`                                                                | Variant preset merged with `defaultGlassSettings` | Fine-grained 3D optical overrides for `liquid-glass-*` variants (`glass`, `lighting`, `fog`, `edge`, `depth`).                |
+| `animations`          | `CentralAnimations` (`AnimationInput[]`)                                                          | `undefined`                                       | Array of GSAP entrance, loop, scroll-triggered, layer, or particle animations.                                                |
+| `isLoading`           | `boolean`                                                                                         | `undefined`                                       | Explicitly controls whether the loading overlay/state is active.                                                              |
+| `defaultLoadingTime`  | `number`                                                                                          | Variant-specific default                          | Declared on `ContainerProps` for custom loading duration configuration.                                                       |
+| `LoadingTemplate`     | `ReactNode`                                                                                       | `undefined`                                       | Custom loading UI rendered while loading is active.                                                                           |
 
 ---
 
@@ -128,8 +130,8 @@ import {
   type ContainerProps,
   type Variant,
   type Structure,
-} from "@hussaintmg/containers";
-import "@hussaintmg/containers/styles.css";
+} from "@hussainvectogen/containers";
+import "@hussainvectogen/containers/styles.css";
 
 interface FeatureCardProps {
   title: string;
@@ -196,15 +198,17 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
 
 ```jsx
 import React, { useState } from "react";
-import { Container } from "@hussaintmg/containers";
-import "@hussaintmg/containers/styles.css";
+import { Container } from "@hussainvectogen/containers";
+import "@hussainvectogen/containers/styles.css";
 
 export function InteractiveCard() {
   const [theme, setTheme] = useState("light");
 
   return (
     <div>
-      <button onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}>
+      <button
+        onClick={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
+      >
         Switch Theme ({theme})
       </button>
 
@@ -228,13 +232,17 @@ export function InteractiveCard() {
 
 ## 9. Next.js App Router Example
 
-The compiled package bundle includes the `"use client"` directive so you can import `<Container>` inside Client Components or render it from Server Components without bundling errors. Always import `@hussaintmg/containers/styles.css` in your root layout (`app/layout.tsx`) or global stylesheet.
+The compiled package bundle includes the `"use client"` directive so you can import `<Container>` inside Client Components or render it from Server Components without bundling errors. Always import `@hussainvectogen/containers/styles.css` in your root layout (`app/layout.tsx`) or global stylesheet.
 
 ```tsx
 // app/layout.tsx
-import "@hussaintmg/containers/styles.css";
+import "@hussainvectogen/containers/styles.css";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body>{children}</body>
@@ -245,7 +253,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```tsx
 // app/page.tsx
-import { Container } from "@hussaintmg/containers";
+import { Container } from "@hussainvectogen/containers";
 
 export default function HomePage() {
   return (
@@ -258,7 +266,8 @@ export default function HomePage() {
       >
         <h1 className="text-2xl font-bold text-white">Next.js App Router</h1>
         <p className="mt-2 text-slate-300">
-          Server-rendered shell with client-side 3D Liquid Glass lighting and GSAP motion.
+          Server-rendered shell with client-side 3D Liquid Glass lighting and
+          GSAP motion.
         </p>
       </Container>
     </main>
@@ -266,7 +275,7 @@ export default function HomePage() {
 }
 ```
 
-For **Next.js Pages Router**, import `@hussaintmg/containers/styles.css` inside `pages/_app.tsx`.
+For **Next.js Pages Router**, import `@hussainvectogen/containers/styles.css` inside `pages/_app.tsx`.
 
 ---
 
@@ -274,15 +283,15 @@ For **Next.js Pages Router**, import `@hussaintmg/containers/styles.css` inside 
 
 There are **130 built-in variants** in `varientsStylesList`, grouped into **7 families**:
 
-| Family | Variant Keys | Count | Visual Style Summary |
-| --- | --- | --- | --- |
-| **Liquid Glass** | `liquid-glass-1` to `liquid-glass-40` | 40 | Multi-layered 3D optical glass with bezel refraction, animated fog, surface lighting, edge bevel, and center dome/cavity/caustic/sheen depth |
-| **Soft UI** | `soft-ui-1` to `soft-ui-40` | 40 | Soft tactile elevation surfaces with light/dark palette pairs |
-| **Neomorphism** | `neomorphism-1` to `neomorphism-10` | 10 | Extruded and debossed tactile soft-shadow surfaces |
-| **Minimal Clean** | `minimal-clean-1` to `minimal-clean-10` | 10 | Crisp editorial borders, hairline frames, and balanced negative space |
-| **Plasma** | `plasma-1` to `plasma-10` | 10 | Animated plasma conic/gradient borders and glowing inner cards |
-| **Neon Cyber** | `neon-cyber-1` to `neon-cyber-10` | 10 | Cybernetic neon border beams, edge glow, and high-contrast sci-fi accents |
-| **Claymorphism** | `claymorphism-1` to `claymorphism-10` | 10 | Inflated 3D clay surfaces with inner highlights and soft outer depth shadows |
+| Family            | Variant Keys                            | Count | Visual Style Summary                                                                                                                         |
+| ----------------- | --------------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Liquid Glass**  | `liquid-glass-1` to `liquid-glass-40`   | 40    | Multi-layered 3D optical glass with bezel refraction, animated fog, surface lighting, edge bevel, and center dome/cavity/caustic/sheen depth |
+| **Soft UI**       | `soft-ui-1` to `soft-ui-40`             | 40    | Soft tactile elevation surfaces with light/dark palette pairs                                                                                |
+| **Neomorphism**   | `neomorphism-1` to `neomorphism-10`     | 10    | Extruded and debossed tactile soft-shadow surfaces                                                                                           |
+| **Minimal Clean** | `minimal-clean-1` to `minimal-clean-10` | 10    | Crisp editorial borders, hairline frames, and balanced negative space                                                                        |
+| **Plasma**        | `plasma-1` to `plasma-10`               | 10    | Animated plasma conic/gradient borders and glowing inner cards                                                                               |
+| **Neon Cyber**    | `neon-cyber-1` to `neon-cyber-10`       | 10    | Cybernetic neon border beams, edge glow, and high-contrast sci-fi accents                                                                    |
+| **Claymorphism**  | `claymorphism-1` to `claymorphism-10`   | 10    | Inflated 3D clay surfaces with inner highlights and soft outer depth shadows                                                                 |
 
 You can enumerate all 130 variant keys at runtime via `Object.keys(varientsStylesList)`.
 
@@ -350,7 +359,9 @@ Pass `structure` along with matching keys under `structureOptions`:
         radius: 60,
         shape: "scoop",
         flare: 14,
-        content: <span className="text-xs px-2 py-1 rounded bg-white/10">NEW</span>,
+        content: (
+          <span className="text-xs px-2 py-1 rounded bg-white/10">NEW</span>
+        ),
       },
     },
   }}
@@ -382,7 +393,7 @@ Sizes = {
   "5xl": "48px",
   full: "100%",
   auto: "auto",
-}
+};
 ```
 
 3. **`variantOptions` (`ThemedVariantOptions`)** — Injects scoped CSS rules for the container instance (including pseudo-elements and `:hover` / `:active` states) without modifying global stylesheets:
@@ -510,7 +521,7 @@ Use `liquidGlassSettings` (`DeepPartial<LiquidGlassSettings>`) when using any `l
 Import `CONTAINER_CONFIG_SPEC` to dynamically generate property editors, inspector panels, or validation forms matching every supported prop and min/max range:
 
 ```tsx
-import { CONTAINER_CONFIG_SPEC } from "@hussaintmg/containers";
+import { CONTAINER_CONFIG_SPEC } from "@hussainvectogen/containers";
 
 console.log(CONTAINER_CONFIG_SPEC.scale); // schema metadata for scale (0.5..2.5)
 ```
@@ -534,7 +545,11 @@ console.log(CONTAINER_CONFIG_SPEC.scale); // schema metadata for scale (0.5..2.5
       stepDepthPercent: 22,
       slopeWidth: 42,
       slopeCurve: 0.85,
-      notchContent: <button className="px-3 py-1.5 rounded-full bg-white text-black text-xs">Action</button>,
+      notchContent: (
+        <button className="px-3 py-1.5 rounded-full bg-white text-black text-xs">
+          Action
+        </button>
+      ),
     },
   }}
 >
@@ -592,20 +607,20 @@ console.log(CONTAINER_CONFIG_SPEC.scale); // schema metadata for scale (0.5..2.5
 
 ## 17. Complete API Documentation
 
-### Runtime Exports (`@hussaintmg/containers`)
+### Runtime Exports (`@hussainvectogen/containers`)
 
-| Export | Kind | Description |
-| --- | --- | --- |
-| `Container` (also `default`) | Component | Main polymorphic container component accepting `ContainerProps`. |
-| `varientsStylesList` | Object (`Record<Variant, ...>`) | Map of all 130 built-in variant style definitions. |
-| `defaultStructureOptions` | Object | Default configurations for `amoeba`, `stepped`, `tab-tick`, `chamfer`, `wave`, and `scoop`. |
-| `resolveVariantOptions` | Function | Resolves `ThemedVariantOptions` and theme mode into scoped CSS className and cssText (`ResolvedVariantOptions`). |
-| `LiquidGlassPresets` | Object | Map of all 40 Liquid Glass optical presets (`liquid-glass-1`..`40`). |
-| `defaultGlassSettings` | Object (`LiquidGlassSettings`) | Baseline optical configuration for Liquid Glass `glass`, `lighting`, `fog`, `edge`, and `depth`. |
-| `AnimationDefaults` | Object | Default duration, delay, easing, minimumGap, scroll, and loop values. |
-| `AnimationKeyframes` | Object | Map of all 51 named animation keyframe & layer definitions. |
-| `Sizes` | Object | Token map (`none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `5xl`, `full`, `auto`). |
-| `CONTAINER_CONFIG_SPEC` | Object (`ContainerConfigSpec`) | Declarative field schema specifying input types, value types, ranges, options, and defaults. |
+| Export                       | Kind                            | Description                                                                                                      |
+| ---------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `Container` (also `default`) | Component                       | Main polymorphic container component accepting `ContainerProps`.                                                 |
+| `varientsStylesList`         | Object (`Record<Variant, ...>`) | Map of all 130 built-in variant style definitions.                                                               |
+| `defaultStructureOptions`    | Object                          | Default configurations for `amoeba`, `stepped`, `tab-tick`, `chamfer`, `wave`, and `scoop`.                      |
+| `resolveVariantOptions`      | Function                        | Resolves `ThemedVariantOptions` and theme mode into scoped CSS className and cssText (`ResolvedVariantOptions`). |
+| `LiquidGlassPresets`         | Object                          | Map of all 40 Liquid Glass optical presets (`liquid-glass-1`..`40`).                                             |
+| `defaultGlassSettings`       | Object (`LiquidGlassSettings`)  | Baseline optical configuration for Liquid Glass `glass`, `lighting`, `fog`, `edge`, and `depth`.                 |
+| `AnimationDefaults`          | Object                          | Default duration, delay, easing, minimumGap, scroll, and loop values.                                            |
+| `AnimationKeyframes`         | Object                          | Map of all 51 named animation keyframe & layer definitions.                                                      |
+| `Sizes`                      | Object                          | Token map (`none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `5xl`, `full`, `auto`).                    |
+| `CONTAINER_CONFIG_SPEC`      | Object (`ContainerConfigSpec`)  | Declarative field schema specifying input types, value types, ranges, options, and defaults.                     |
 
 ### TypeScript Type Exports
 
@@ -620,13 +635,13 @@ console.log(CONTAINER_CONFIG_SPEC.scale); // schema metadata for scale (0.5..2.5
 
 ## 18. Troubleshooting
 
-- **Variants or Animations look unstyled**: Make sure you imported `@hussaintmg/containers/styles.css` in your root application entry or layout (`app/layout.tsx`, `pages/_app.tsx`, or `src/main.tsx`).
+- **Variants or Animations look unstyled**: Make sure you imported `@hussainvectogen/containers/styles.css` in your root application entry or layout (`app/layout.tsx`, `pages/_app.tsx`, or `src/main.tsx`).
 - **Next.js App Router errors on hooks/GSAP**: The built bundle already starts with `"use client";`, so importing `<Container>` inside Server Components works automatically. If you pass interactive JSX callbacks (`onClick`) or React state into slots (`notchContent`, `tabContent`), wrap that consumer section in a `"use client"` component.
-- **Liquid Glass appears subtle on solid white/black backgrounds**: Optical refraction (`backdrop-filter`) and edge bevels interact with what sits *behind* the container. Place `liquid-glass-*` containers over textured, gradient, or image backgrounds for maximum 3D lens distortion and specular reflection contrast.
+- **Liquid Glass appears subtle on solid white/black backgrounds**: Optical refraction (`backdrop-filter`) and edge bevels interact with what sits _behind_ the container. Place `liquid-glass-*` containers over textured, gradient, or image backgrounds for maximum 3D lens distortion and specular reflection contrast.
 - **GSAP ScrollTrigger does not fire immediately**: Verify the container has a scrollable ancestor or window viewport and check `animations[i].scroll` settings (`enabled: true`, `threshold`, `once`).
 
 ---
 
 ## 19. License
 
-[MIT](./LICENSE) © 2026 hussaintmg
+[MIT](./LICENSE) © 2026 hussainvectogen
