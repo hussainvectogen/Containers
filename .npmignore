@@ -1,0 +1,5 @@
+build.mjs
+tsconfig.json
+*.tsbuildinfo
+node_modules
+.DS_Store
