@@ -1,0 +1,405 @@
+
+/* =========================================================
+   1. ANIMATION WRAPPER
+========================================================= */
+
+.animation-wrapper {
+  position: relative;
+  isolation: isolate;
+
+  display: flow-root;
+
+  width: 100%;
+  min-width: 0;
+  height: auto;
+
+  box-sizing: border-box;
+}
+
+.animation-content {
+  position: relative;
+  z-index: 1;
+
+  display: flow-root;
+
+  width: 100%;
+  min-width: 0;
+  height: auto;
+
+  box-sizing: border-box;
+
+  transform-origin: center center;
+}
+
+
+/* Hide content until animation engine is initialized */
+.animation-wrapper[data-animation-ready="false"]
+  .animation-content {
+  visibility: hidden;
+}
+
+/* =========================================================
+   2. ANIMATION LAYERS
+========================================================= */
+
+.animation-layer {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+
+  will-change: transform, opacity;
+}
+
+.animation-layer-before,
+.animation-layer-after {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================================
+   3. REVEAL LAYERS — PSEUDO ELEMENT SUPPORT
+========================================================= */
+
+.animation-wrapper[data-animation-layers="true"]::before,
+.animation-wrapper[data-animation-layers="true"]::after {
+  position: absolute;
+  display: block;
+
+  content: "";
+
+  pointer-events: none;
+  background: #111827;
+
+  transform-origin: center;
+  z-index: 10;
+
+  opacity: 1;
+  filter: none;
+  transform: none;
+
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Before layer */
+
+.animation-wrapper[data-animation-layers="true"]::before {
+  content: var(--reveal-before-content, "");
+  background: var(--reveal-before-bg, #111827);
+
+  transform-origin: var(--reveal-before-origin, center);
+  z-index: var(--reveal-before-z, 10);
+
+  opacity: var(--reveal-before-opacity, 1);
+  filter: var(--reveal-before-filter, none);
+  transform: var(--reveal-before-transform, none);
+}
+
+/* After layer */
+
+.animation-wrapper[data-animation-layers="true"]::after {
+  content: var(--reveal-after-content, "");
+  background: var(--reveal-after-bg, #111827);
+
+  transform-origin: var(--reveal-after-origin, center);
+  z-index: var(--reveal-after-z, 10);
+
+  opacity: var(--reveal-after-opacity, 1);
+  filter: var(--reveal-after-filter, none);
+  transform: var(--reveal-after-transform, none);
+}
+
+/* Full region */
+
+.animation-wrapper[data-reveal-before-region="full"]::before,
+.animation-wrapper[data-reveal-after-region="full"]::after {
+  inset: 0;
+}
+
+/* Horizontal regions */
+
+.animation-wrapper[data-reveal-before-region="left-half"]::before {
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+}
+
+.animation-wrapper[data-reveal-after-region="right-half"]::after {
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+}
+
+/* Vertical regions */
+
+.animation-wrapper[data-reveal-before-region="top-half"]::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+}
+
+.animation-wrapper[data-reveal-after-region="bottom-half"]::after {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+}
+
+/* Corner regions */
+
+.animation-wrapper[data-reveal-before-region="top-left"]::before,
+.animation-wrapper[data-reveal-after-region="top-left"]::after {
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+}
+
+.animation-wrapper[data-reveal-before-region="top-right"]::before,
+.animation-wrapper[data-reveal-after-region="top-right"]::after {
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+}
+
+.animation-wrapper[data-reveal-before-region="bottom-left"]::before,
+.animation-wrapper[data-reveal-after-region="bottom-left"]::after {
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+}
+
+.animation-wrapper[data-reveal-before-region="bottom-right"]::before,
+.animation-wrapper[data-reveal-after-region="bottom-right"]::after {
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+}
+
+/* =========================================================
+   4. PARTICLE GROUP
+========================================================= */
+
+.animation-particle-group,
+.animation-particles {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 30;
+
+  contain: layout style paint;
+  user-select: none;
+}
+
+/* Individual particle */
+
+.animation-particle {
+  position: absolute;
+  display: block;
+
+  left: 0;
+  top: 0;
+
+  width: var(--particle-size, 6px);
+  height: var(--particle-size, 6px);
+
+  color: var(--particle-color, #ffffff);
+  background: var(--particle-color, #ffffff);
+
+  opacity: var(--particle-opacity, 1);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+  user-select: none;
+
+  transform: translate3d(-50%, -50%, 0);
+
+  will-change: transform, opacity;
+
+  backface-visibility: hidden;
+}
+
+/* =========================================================
+   5. PARTICLE PRESETS
+========================================================= */
+
+/* Sparkles */
+
+.particle-sparkles .animation-particle {
+  border-radius: 2px;
+
+  box-shadow:
+    0 0 4px currentColor,
+    0 0 10px currentColor,
+    0 0 18px currentColor;
+}
+
+/* Dust */
+
+.particle-dust .animation-particle {
+  border-radius: 50%;
+  filter: blur(1.5px);
+
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* Glow */
+
+.particle-glow .animation-particle {
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 6px currentColor,
+    0 0 14px currentColor,
+    0 0 26px currentColor;
+}
+
+/* Bubbles */
+
+.particle-bubbles .animation-particle {
+  background: transparent !important;
+
+  border: 1px solid currentColor;
+
+  box-shadow:
+    inset 0 0 5px currentColor,
+    0 0 8px currentColor;
+}
+
+/* Dots */
+
+.particle-dots .animation-particle {
+  border-radius: 50%;
+}
+
+/* Stars */
+
+.particle-stars .animation-particle {
+  border-radius: 0;
+
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* Streaks */
+
+.particle-streaks .animation-particle {
+  width: var(--particle-width, 3px);
+  height: var(--particle-height, 18px);
+
+  border-radius: 999px;
+
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Confetti */
+
+.particle-confetti .animation-particle {
+  border-radius: 2px;
+
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+/* Geometric */
+
+.particle-geometric .animation-particle {
+  border-radius: 2px;
+
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* =========================================================
+   6. PARTICLE SIZE VARIANTS
+========================================================= */
+
+.particle-size-small .animation-particle {
+  --particle-size: 3px;
+}
+
+.particle-size-medium .animation-particle {
+  --particle-size: 6px;
+}
+
+.particle-size-large .animation-particle {
+  --particle-size: 10px;
+}
+
+/* =========================================================
+   7. PARTICLE COLOR VARIANTS
+========================================================= */
+
+.particle-color-white .animation-particle {
+  --particle-color: #ffffff;
+}
+
+.particle-color-gold .animation-particle {
+  --particle-color: #facc15;
+}
+
+.particle-color-blue .animation-particle {
+  --particle-color: #60a5fa;
+}
+
+.particle-color-purple .animation-particle {
+  --particle-color: #c084fc;
+}
+
+.particle-color-pink .animation-particle {
+  --particle-color: #f9a8d4;
+}
+
+/* =========================================================
+   8. PARTICLE MOTION HELPERS
+========================================================= */
+
+.animation-particle[data-direction="up"] {
+  transform-origin: center;
+}
+
+.animation-particle[data-direction="down"] {
+  transform-origin: center;
+}
+
+.animation-particle[data-direction="left"] {
+  transform-origin: center;
+}
+
+.animation-particle[data-direction="right"] {
+  transform-origin: center;
+}
+
+/* =========================================================
+   9. ACCESSIBILITY & PERFORMANCE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .animation-layer,
+  .animation-particle {
+    will-change: auto !important;
+  }
+}

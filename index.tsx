@@ -1,0 +1,193 @@
+"use client";
+
+import React, { useState, useMemo, useEffect, useRef } from "react";
+
+import { ContainerProps } from "./types";
+import { SimpleContainer, STRUCTURE_COMPONENTS } from "./components";
+
+import AnimationWrapper from "./components/Animations/AnimationWrapper";
+
+import {
+  AnimationHandler,
+  getAnimationsSignature,
+} from "./components/Animations/AnimationHandler";
+
+import { ContainerStyleHandler, InnerStyleHandler } from "./libs/StyleHandler";
+
+import Loading from "./components/loading/Loading";
+import { defaultLoadingTimes } from "./components/loading/defaultLoadingTimes";
+import { varientsStylesList } from "./components/Styles/VarientsStyles";
+import type { StructureOptions } from "./libs/StructuresOptions";
+export {
+  CONTAINER_CONFIG_SPEC,
+  type ConfigFieldSchema,
+  type ConfigInputType,
+  type ConfigValueType,
+  type ContainerConfigSpec,
+} from "./containerConfig";
+
+export default function Container({
+  children,
+  structure = "simple",
+  variant = "soft-ui-8",
+  isThemeToggle = false,
+  theme = "light",
+
+  scale,
+  containerStyle = {},
+  innerStyle = {},
+  animations = [],
+
+  className = "",
+  variantOptions,
+  structureOptions,
+  liquidGlassSettings,
+
+  isLoading = false,
+  LoadingTemplate,
+}: ContainerProps) {
+  const [minimumTimeComplete, setMinimumTimeComplete] = useState(false);
+
+  const animationsKey = useMemo(
+    () => getAnimationsSignature(animations),
+    [animations],
+  );
+  const animationsRef = useRef(animations);
+  animationsRef.current = animations;
+
+  const finalAnimations = useMemo(
+    () => AnimationHandler(animationsRef.current),
+    [animationsKey],
+  );
+
+  const mainContainerStyle = ContainerStyleHandler(
+    containerStyle,
+    theme,
+    isThemeToggle,
+  );
+
+  const finalInnerStyle = InnerStyleHandler(innerStyle, theme, isThemeToggle);
+
+  const effectiveStructureScale =
+    scale ?? structureOptions?.[structure]?.scale ?? 1;
+
+  const mergedStructureOptions = useMemo<StructureOptions | undefined>(() => {
+    if (effectiveStructureScale === 1) return structureOptions;
+    return {
+      ...structureOptions,
+      [structure]: {
+        ...(structureOptions?.[structure] ?? {}),
+        scale: effectiveStructureScale,
+      },
+    };
+  }, [structureOptions, structure, effectiveStructureScale]);
+
+  const effectiveInnerStyle = useMemo<React.CSSProperties>(() => {
+    if (structure !== "simple" || effectiveStructureScale === 1) {
+      return finalInnerStyle;
+    }
+    const s = Math.min(2.5, Math.max(0.5, effectiveStructureScale));
+    const next: React.CSSProperties = { ...finalInnerStyle };
+    if (typeof next.width === "string") {
+      const m = next.width.match(/^(\d+(?:\.\d+)?)px$/);
+      if (m) next.width = `${Math.round(parseFloat(m[1]) * s)}px`;
+      else if (next.width === "100%" && s < 1) {
+        next.width = `${Math.round(s * 100)}%`;
+        next.marginInline = "auto";
+      }
+    }
+    if (s > 1) {
+      next.padding = next.padding ?? `${Math.round(16 + (s - 1) * 28)}px`;
+      next.display = next.display ?? "flex";
+      next.flexDirection = next.flexDirection ?? "column";
+      next.justifyContent = next.justifyContent ?? "center";
+    }
+    return next;
+  }, [finalInnerStyle, structure, effectiveStructureScale]);
+
+  useEffect(() => {
+    setMinimumTimeComplete(false);
+
+    const loadingTime =
+      Object.entries(defaultLoadingTimes).find(([key]) =>
+        variant.startsWith(key),
+      )?.[1] ?? 1000;
+
+    const timer = window.setTimeout(
+      () => {
+        setMinimumTimeComplete(true);
+      },
+      Math.max(0, loadingTime),
+    );
+
+    return () => window.clearTimeout(timer);
+  }, [variant]);
+
+  const loading = isLoading || !minimumTimeComplete;
+  const hasLiquidGlass = variant.startsWith("liquid-glass");
+  const ActiveStructure = STRUCTURE_COMPONENTS[structure] ?? SimpleContainer;
+
+  return (
+    <div style={{ position: "relative", ...mainContainerStyle }}>
+      {loading ? (
+        <div
+          className={[
+            "relative",
+            structure === "simple" ? (varientsStylesList[variant]?.["both"] ?? "") : "",
+            className,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          style={{
+            ...(hasLiquidGlass ? { minHeight: "100px" } : {}),
+            ...effectiveInnerStyle,
+          }}
+        >
+          {/* Invisible sizing shell so Loading matches the exact future content height */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none invisible select-none"
+          >
+            {hasLiquidGlass ? (
+              <div className="px-8 py-5">
+                <div className="relative z-0">{children}</div>
+              </div>
+            ) : (
+              <div className="relative z-0">{children}</div>
+            )}
+          </div>
+
+          <div className="absolute inset-0 z-10 rounded-[inherit]">
+            <Loading
+              LoadingTemplate={LoadingTemplate}
+              variant={variant}
+              structure={structure}
+              theme={theme}
+              className={className}
+              innerStyle={effectiveInnerStyle}
+              variantOptions={variantOptions}
+              structureOptions={mergedStructureOptions}
+              liquidGlassSettings={liquidGlassSettings}
+              isThemeToggle={isThemeToggle}
+            />
+          </div>
+        </div>
+      ) : (
+        <AnimationWrapper animations={finalAnimations} isReady={!loading}>
+          <ActiveStructure
+            variant={variant}
+            theme={theme}
+            isThemeToggle={isThemeToggle}
+            className={className}
+            innerStyle={effectiveInnerStyle}
+            variantOptions={variantOptions}
+            structureOptions={mergedStructureOptions}
+            liquidGlassSettings={liquidGlassSettings}
+          >
+            <div className="relative z-0">{children}</div>
+          </ActiveStructure>
+        </AnimationWrapper>
+      )}
+    </div>
+  );
+}

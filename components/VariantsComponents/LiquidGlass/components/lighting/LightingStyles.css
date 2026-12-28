@@ -1,0 +1,261 @@
+.edge-shine-layer {
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  overflow: hidden;
+
+  z-index: 8;
+
+}
+
+ 
+
+/* Moving highlight streaks strictly locked to the exact curved SVG path of the reflection line */
+
+.edge-shine-streak {
+
+  will-change: stroke-dashoffset, opacity;
+
+}
+
+ 
+
+.edge-shine-streak--body {
+
+  stroke-dasharray: 26 160;
+
+  filter:
+
+    drop-shadow(0 0 3px color-mix(in srgb, var(--shine-tint, #fff6e3) 78%, transparent));
+
+  animation:
+
+    edge-shine-body-travel var(--shine-travel-duration, 6s)
+
+      cubic-bezier(0.42, 0, 0.58, 1) var(--shine-travel-delay, -2s) infinite
+
+      alternate,
+
+    edge-shine-path-pulse var(--shine-duration, 3.6s)
+
+      ease-in-out var(--shine-delay, -1.3s) infinite;
+
+}
+
+ 
+
+.edge-shine-streak--core {
+
+  stroke-dasharray: 18 160;
+
+  filter:
+
+    drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.96))
+
+    drop-shadow(0 0 6px color-mix(in srgb, var(--shine-tint, #fff6e3) 72%, transparent));
+
+  animation:
+
+    edge-shine-core-travel var(--shine-travel-duration, 4.4s)
+
+      cubic-bezier(0.42, 0, 0.58, 1) var(--shine-travel-delay, -0.7s) infinite
+
+      alternate,
+
+    edge-shine-path-pulse var(--shine-duration, 2.6s)
+
+      ease-in-out var(--shine-delay, -0.35s) infinite;
+
+}
+
+ 
+
+/* Pinpoint glowing glint bead traveling strictly along the primary curved reflection line */
+
+.edge-shine-glint-bead {
+
+  stroke-dasharray: 0.5 160;
+
+  will-change: stroke-dashoffset, opacity;
+
+  filter:
+
+    drop-shadow(0 0 3px #ffffff)
+
+    drop-shadow(0 0 7px color-mix(in srgb, var(--shine-tint, #fff6e3) 82%, transparent));
+
+  animation:
+
+    edge-shine-glint-travel var(--shine-travel-duration, 5.2s)
+
+      cubic-bezier(0.42, 0, 0.58, 1) var(--shine-travel-delay, -1.8s) infinite
+
+      alternate,
+
+    edge-shine-bead-pulse var(--shine-duration, 3.1s)
+
+      ease-in-out var(--shine-delay, -1.1s) infinite;
+
+}
+
+ 
+
+/* Static literal keyframes so every browser smoothly interpolates SVG stroke-dashoffset */
+
+@keyframes edge-shine-body-travel {
+
+  0% {
+
+    stroke-dashoffset: -4;
+
+  }
+
+  100% {
+
+    stroke-dashoffset: -70;
+
+  }
+
+}
+
+ 
+
+@keyframes edge-shine-core-travel {
+
+  0% {
+
+    stroke-dashoffset: -4;
+
+  }
+
+  100% {
+
+    stroke-dashoffset: -78;
+
+  }
+
+}
+
+ 
+
+@keyframes edge-shine-glint-travel {
+
+  0% {
+
+    stroke-dashoffset: -8;
+
+  }
+
+  100% {
+
+    stroke-dashoffset: -91.5;
+
+  }
+
+}
+
+ 
+
+@keyframes edge-shine-path-pulse {
+
+  0%,
+
+  100% {
+
+    opacity: 0.28;
+
+  }
+
+  45% {
+
+    opacity: 1;
+
+  }
+
+  72% {
+
+    opacity: 0.78;
+
+  }
+
+}
+
+ 
+
+@keyframes edge-shine-bead-pulse {
+
+  0%,
+
+  100% {
+
+    opacity: 0.22;
+
+  }
+
+  42% {
+
+    opacity: 1;
+
+  }
+
+  68% {
+
+    opacity: 0.85;
+
+  }
+
+}
+
+ 
+
+@media (prefers-reduced-motion: reduce) {
+
+  .edge-shine-streak,
+
+  .edge-shine-glint-bead {
+
+    animation: none !important;
+
+  }
+
+ 
+
+  .edge-shine-streak--body {
+
+    stroke-dashoffset: -37;
+
+    opacity: 0.85;
+
+  }
+
+ 
+
+  .edge-shine-streak--core {
+
+    stroke-dashoffset: -41;
+
+    opacity: 0.9;
+
+  }
+
+ 
+
+  .edge-shine-glint-bead {
+
+    stroke-dashoffset: -50;
+
+    opacity: 0.95;
+
+  }
+
+}
