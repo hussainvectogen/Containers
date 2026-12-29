@@ -111,7 +111,7 @@ All props match `ContainerProps` exported from `@hussainvectogen/containers`:
 | `animations`          | `CentralAnimations` (`AnimationInput[]`)                                                          | `undefined`                                       | Array of GSAP entrance, loop, scroll-triggered, layer, or particle animations.                                                |
 | `isLoading`           | `boolean`                                                                                         | `undefined`                                       | Explicitly controls whether the loading overlay/state is active.                                                              |
 | `defaultLoadingTime`  | `number`                                                                                          | Variant-specific default                          | Declared on `ContainerProps` for custom loading duration configuration.                                                       |
-| `LoadingTemplate`     | `ReactNode`                                                                                       | `undefined`                                       | Custom loading UI rendered while loading is active.                                                                           |
+| `LoadingTemplate`     | `ReactNode \| ComponentType`                                                                      | `undefined`                                       | Custom loading UI (React element or component, e.g. `<LoadingUI />`) rendered inside the active container surface while loading is active.   |
 
 ---
 
