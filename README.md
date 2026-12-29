@@ -49,11 +49,7 @@ pnpm add @hussainvectogen/containers
 
 `gsap` and `@gsap/react` are installed automatically as dependencies. Make sure `react` (and `react-dom` in browser/SSR apps) is installed in your project.
 
-Import the compiled stylesheet once in your app entry or layout:
-
-```ts
-import "@hussainvectogen/containers/styles.css";
-```
+All required package styles are **bundled and injected automatically** when you use `<Container>`—no CSS import is required in your root layout or app entry. (A standalone `@hussainvectogen/containers/styles.css` export also remains available if you want static stylesheet extraction.)
 
 ---
 
@@ -74,7 +70,6 @@ import "@hussainvectogen/containers/styles.css";
 
 ```tsx
 import { Container } from "@hussainvectogen/containers";
-import "@hussainvectogen/containers/styles.css";
 
 export function Example() {
   return (
@@ -131,7 +126,6 @@ import {
   type Variant,
   type Structure,
 } from "@hussainvectogen/containers";
-import "@hussainvectogen/containers/styles.css";
 
 interface FeatureCardProps {
   title: string;
@@ -199,7 +193,6 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
 ```jsx
 import React, { useState } from "react";
 import { Container } from "@hussainvectogen/containers";
-import "@hussainvectogen/containers/styles.css";
 
 export function InteractiveCard() {
   const [theme, setTheme] = useState("light");
@@ -232,24 +225,7 @@ export function InteractiveCard() {
 
 ## 9. Next.js App Router Example
 
-The compiled package bundle includes the `"use client"` directive so you can import `<Container>` inside Client Components or render it from Server Components without bundling errors. Always import `@hussainvectogen/containers/styles.css` in your root layout (`app/layout.tsx`) or global stylesheet.
-
-```tsx
-// app/layout.tsx
-import "@hussainvectogen/containers/styles.css";
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-}
-```
+The compiled package bundle includes the `"use client"` directive and injects its layered styles automatically (including React 19 hoisted `<style>` support during SSR), so you can import `<Container>` directly inside Server Components or Client Components without adding a CSS import to `app/layout.tsx`.
 
 ```tsx
 // app/page.tsx
@@ -275,7 +251,7 @@ export default function HomePage() {
 }
 ```
 
-For **Next.js Pages Router**, import `@hussainvectogen/containers/styles.css` inside `pages/_app.tsx`.
+For **Next.js Pages Router**, `<Container>` works identically without modifying `pages/_app.tsx`.
 
 ---
 
@@ -635,7 +611,7 @@ console.log(CONTAINER_CONFIG_SPEC.scale); // schema metadata for scale (0.5..2.5
 
 ## 18. Troubleshooting
 
-- **Variants or Animations look unstyled**: Make sure you imported `@hussainvectogen/containers/styles.css` in your root application entry or layout (`app/layout.tsx`, `pages/_app.tsx`, or `src/main.tsx`).
+- **Variants or Animations look unstyled**: Make sure you installed `@hussainvectogen/containers` `>= 1.0.2` (which automatically injects `@layer base` and `@layer utilities` styles without requiring a manual CSS import). If you restrict inline `<style>` tags via a strict Content Security Policy (CSP), import `@hussainvectogen/containers/styles.css` statically in your root layout instead.
 - **Next.js App Router errors on hooks/GSAP**: The built bundle already starts with `"use client";`, so importing `<Container>` inside Server Components works automatically. If you pass interactive JSX callbacks (`onClick`) or React state into slots (`notchContent`, `tabContent`), wrap that consumer section in a `"use client"` component.
 - **Liquid Glass appears subtle on solid white/black backgrounds**: Optical refraction (`backdrop-filter`) and edge bevels interact with what sits _behind_ the container. Place `liquid-glass-*` containers over textured, gradient, or image backgrounds for maximum 3D lens distortion and specular reflection contrast.
 - **GSAP ScrollTrigger does not fire immediately**: Verify the container has a scrollable ancestor or window viewport and check `animations[i].scroll` settings (`enabled: true`, `threshold`, `once`).

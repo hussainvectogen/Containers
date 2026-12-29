@@ -1,6 +1,19 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, {
+  useState,
+  useMemo,
+  useEffect,
+  useInsertionEffect,
+  useRef,
+} from "react";
+
+import {
+  ensureContainerStyles,
+  getContainerStylesText,
+  isReact19Plus,
+  STYLE_ELEMENT_ID,
+} from "./libs/injectStyles";
 
 import { ContainerProps } from "./types";
 import { SimpleContainer, STRUCTURE_COMPONENTS } from "./components";
@@ -136,6 +149,12 @@ export function Container({
   isLoading = false,
   LoadingTemplate,
 }: ContainerProps) {
+  useInsertionEffect(() => {
+    ensureContainerStyles();
+  }, []);
+
+  const inlineStylesText = isReact19Plus ? getContainerStylesText() : "";
+
   const [minimumTimeComplete, setMinimumTimeComplete] = useState(false);
 
   const animationsKey = useMemo(
@@ -219,6 +238,16 @@ export function Container({
 
   return (
     <div style={{ position: "relative", ...mainContainerStyle }}>
+      {inlineStylesText ? (
+        <style
+          {...({
+            href: STYLE_ELEMENT_ID,
+            precedence: "hvg-containers",
+          } as React.StyleHTMLAttributes<HTMLStyleElement>)}
+        >
+          {inlineStylesText}
+        </style>
+      ) : null}
       {loading ? (
         <div
           className={[
