@@ -1,5 +1,6 @@
 "use client";
 
+import React, { type ComponentType } from "react";
 import { LoadingProps } from "../../types";
 import { SimpleContainer, STRUCTURE_COMPONENTS } from "../Structures";
 
@@ -15,10 +16,6 @@ export default function Loading({
   structureOptions,
   liquidGlassSettings,
 }: LoadingProps) {
-  if (LoadingTemplate) {
-    return <>{LoadingTemplate}</>;
-  }
-
   const isDark = theme === "dark";
 
   const skeletonTone = {
@@ -61,27 +58,48 @@ export default function Loading({
     </div>
   );
 
+  const hasCustomTemplate =
+    LoadingTemplate !== undefined &&
+    LoadingTemplate !== null &&
+    LoadingTemplate !== false;
+
+  const resolvedContent = hasCustomTemplate
+    ? typeof LoadingTemplate === "function"
+      ? React.createElement(LoadingTemplate as ComponentType)
+      : LoadingTemplate
+    : skeletonContent;
+
   const ActiveStructure = STRUCTURE_COMPONENTS[structure] ?? SimpleContainer;
+
+  const commonStructureProps = {
+    variant,
+    theme,
+    isThemeToggle,
+    className: [className, "h-full w-full"].filter(Boolean).join(" "),
+    variantOptions,
+    structureOptions,
+    liquidGlassSettings,
+  };
 
   return (
     <div
       role="status"
       aria-live="polite"
       aria-label="Loading"
-      className="relative box-border h-full w-full rounded-[inherit]"
+      className="relative box-border grid h-full min-h-[inherit] w-full grid-cols-1 rounded-[inherit]"
     >
-      <ActiveStructure
-        variant={variant}
-        theme={theme}
-        isThemeToggle={isThemeToggle}
-        className={[className, "h-full w-full"].filter(Boolean).join(" ")}
-        innerStyle={{ ...innerStyle, padding: 0 }}
-        variantOptions={variantOptions}
-        structureOptions={structureOptions}
-        liquidGlassSettings={liquidGlassSettings}
-      >
-        {skeletonContent}
-      </ActiveStructure>
+      {hasCustomTemplate ? (
+        <ActiveStructure {...commonStructureProps} innerStyle={innerStyle}>
+          {resolvedContent}
+        </ActiveStructure>
+      ) : (
+        <ActiveStructure
+          {...commonStructureProps}
+          innerStyle={{ ...innerStyle, padding: 0 }}
+        >
+          {resolvedContent}
+        </ActiveStructure>
+      )}
     </div>
   );
 }

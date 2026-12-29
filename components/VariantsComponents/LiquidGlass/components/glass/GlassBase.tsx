@@ -57,8 +57,11 @@ export function GlassBase({
         style={{
           position: "relative",
           zIndex: 5,
+          display: "flex",
+          flexDirection: "column",
           width: "100%",
           height: "100%",
+          flex: "1 1 auto",
         }}
       >
         {children}

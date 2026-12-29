@@ -192,11 +192,30 @@ export function Container({
   }, [structureOptions, structure, effectiveStructureScale]);
 
   const effectiveInnerStyle = useMemo<React.CSSProperties>(() => {
+    const next: React.CSSProperties = { ...finalInnerStyle };
+
+    if (
+      next.height === undefined &&
+      mainContainerStyle.height !== undefined &&
+      mainContainerStyle.height !== "auto"
+    ) {
+      next.height = mainContainerStyle.height;
+    }
+    if (next.minHeight === undefined) {
+      const inheritedMinH =
+        structure === "simple"
+          ? structureOptions?.simple?.minHeight ?? mainContainerStyle.minHeight
+          : mainContainerStyle.minHeight;
+      if (inheritedMinH !== undefined && inheritedMinH !== "") {
+        next.minHeight =
+          typeof inheritedMinH === "number" ? `${inheritedMinH}px` : inheritedMinH;
+      }
+    }
+
     if (structure !== "simple" || effectiveStructureScale === 1) {
-      return finalInnerStyle;
+      return next;
     }
     const s = Math.min(2.5, Math.max(0.5, effectiveStructureScale));
-    const next: React.CSSProperties = { ...finalInnerStyle };
     if (typeof next.width === "string") {
       const m = next.width.match(/^(\d+(?:\.\d+)?)px$/);
       if (m) next.width = `${Math.round(parseFloat(m[1]) * s)}px`;
@@ -212,7 +231,14 @@ export function Container({
       next.justifyContent = next.justifyContent ?? "center";
     }
     return next;
-  }, [finalInnerStyle, structure, effectiveStructureScale]);
+  }, [
+    finalInnerStyle,
+    mainContainerStyle.height,
+    mainContainerStyle.minHeight,
+    structure,
+    structureOptions?.simple?.minHeight,
+    effectiveStructureScale,
+  ]);
 
   useEffect(() => {
     setMinimumTimeComplete(false);
@@ -234,10 +260,23 @@ export function Container({
 
   const loading = isLoading || !minimumTimeComplete;
   const hasLiquidGlass = variant.startsWith("liquid-glass");
+  const hasCustomLoadingTemplate =
+    LoadingTemplate !== undefined &&
+    LoadingTemplate !== null &&
+    LoadingTemplate !== false;
+  const hasChildrenContent =
+    children !== undefined && children !== null && children !== false;
   const ActiveStructure = STRUCTURE_COMPONENTS[structure] ?? SimpleContainer;
 
   return (
-    <div style={{ position: "relative", ...mainContainerStyle }}>
+    <div
+      style={{
+        position: "relative",
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        ...mainContainerStyle,
+      }}
+    >
       {inlineStylesText ? (
         <style
           {...({
@@ -249,48 +288,71 @@ export function Container({
         </style>
       ) : null}
       {loading ? (
-        <div
-          className={[
-            "relative",
-            structure === "simple" ? (varientsStylesList[variant]?.["both"] ?? "") : "",
-            className,
-          ]
-            .filter(Boolean)
-            .join(" ")}
-          style={{
-            ...(hasLiquidGlass ? { minHeight: "100px" } : {}),
-            ...effectiveInnerStyle,
-          }}
-        >
-          {/* Invisible sizing shell so Loading matches the exact future content height */}
+        hasCustomLoadingTemplate ? (
+          <Loading
+            LoadingTemplate={LoadingTemplate}
+            variant={variant}
+            structure={structure}
+            theme={theme}
+            className={className}
+            innerStyle={effectiveInnerStyle}
+            variantOptions={variantOptions}
+            structureOptions={mergedStructureOptions}
+            liquidGlassSettings={liquidGlassSettings}
+            isThemeToggle={isThemeToggle}
+          />
+        ) : (
           <div
-            aria-hidden="true"
-            className="pointer-events-none invisible select-none"
+            className={[
+              "relative",
+              structure === "simple" ? (varientsStylesList[variant]?.["both"] ?? "") : "",
+              className,
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            style={{
+              minHeight:
+                effectiveInnerStyle.minHeight ??
+                (hasChildrenContent
+                  ? hasLiquidGlass
+                    ? "100px"
+                    : undefined
+                  : structure === "simple"
+                    ? "160px"
+                    : "220px"),
+              ...effectiveInnerStyle,
+            }}
           >
-            {hasLiquidGlass ? (
-              <div className="px-8 py-5">
+            {/* Invisible sizing shell so Loading matches the exact future content height */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none invisible select-none"
+            >
+              {hasLiquidGlass ? (
+                <div className="px-8 py-5">
+                  <div className="relative z-0">{children}</div>
+                </div>
+              ) : (
                 <div className="relative z-0">{children}</div>
-              </div>
-            ) : (
-              <div className="relative z-0">{children}</div>
-            )}
-          </div>
+              )}
+            </div>
 
-          <div className="absolute inset-0 z-10 rounded-[inherit]">
-            <Loading
-              LoadingTemplate={LoadingTemplate}
-              variant={variant}
-              structure={structure}
-              theme={theme}
-              className={className}
-              innerStyle={effectiveInnerStyle}
-              variantOptions={variantOptions}
-              structureOptions={mergedStructureOptions}
-              liquidGlassSettings={liquidGlassSettings}
-              isThemeToggle={isThemeToggle}
-            />
+            <div className="absolute inset-0 z-10 rounded-[inherit]">
+              <Loading
+                LoadingTemplate={LoadingTemplate}
+                variant={variant}
+                structure={structure}
+                theme={theme}
+                className={className}
+                innerStyle={effectiveInnerStyle}
+                variantOptions={variantOptions}
+                structureOptions={mergedStructureOptions}
+                liquidGlassSettings={liquidGlassSettings}
+                isThemeToggle={isThemeToggle}
+              />
+            </div>
           </div>
-        </div>
+        )
       ) : (
         <AnimationWrapper animations={finalAnimations} isReady={!loading}>
           <ActiveStructure

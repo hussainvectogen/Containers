@@ -1,4 +1,4 @@
-import { ReactNode, CSSProperties } from "react";
+import { ReactNode, CSSProperties, ComponentType } from "react";
 import { CSSSize } from "./libs/Sizes";
 import { CentralAnimations } from "./components/Animations/CentralAnimations";
 import { Variant } from "./components/Styles/VarientsStyles";
@@ -101,12 +101,12 @@ export interface ContainerProps {
 
   isLoading?: boolean;
   defaultLoadingTime?: number;
-  LoadingTemplate?: ReactNode;
+  LoadingTemplate?: ReactNode | ComponentType;
   
 }
 
 export interface LoadingProps {
-  LoadingTemplate?: ReactNode;
+  LoadingTemplate?: ReactNode | ComponentType;
   structure?: Structure;
   variant?: Variant;
 

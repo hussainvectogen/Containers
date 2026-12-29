@@ -335,6 +335,24 @@ export default function ShapedContainerBase({
     [safeInsets],
   );
 
+  const userPadBase = parsePxValue(innerStyle?.padding) ?? 0;
+  const resolvedInnerPadTop = Math.max(
+    safeInsets.top,
+    parsePxValue(innerStyle?.paddingTop) ?? userPadBase,
+  );
+  const resolvedInnerPadRight = Math.max(
+    safeInsets.right,
+    parsePxValue(innerStyle?.paddingRight) ?? userPadBase,
+  );
+  const resolvedInnerPadBottom = Math.max(
+    safeInsets.bottom,
+    parsePxValue(innerStyle?.paddingBottom) ?? userPadBase,
+  );
+  const resolvedInnerPadLeft = Math.max(
+    safeInsets.left,
+    parsePxValue(innerStyle?.paddingLeft) ?? userPadBase,
+  );
+
   // Height stays strictly governed by minHeight / base content height (and Scale)
   // — % depth changes inside Stepped do not inflate total container height
   const scaledHostStyle: React.CSSProperties = useMemo(() => {
@@ -342,7 +360,10 @@ export default function ShapedContainerBase({
       parsePxValue(shapeOptions.minHeight) ??
       parsePxValue(innerStyle?.minHeight) ??
       200;
-    const minUnscaledH = Math.max(requestedMinH, contentHeight + 36);
+    const minUnscaledH = Math.max(
+      requestedMinH,
+      contentHeight + Math.max(36, resolvedInnerPadTop + resolvedInnerPadBottom),
+    );
     const finalMinHeight = Math.round(minUnscaledH * scale);
 
     let scaledWidth: string | number | undefined = innerStyle?.width ?? "100%";
@@ -373,6 +394,8 @@ export default function ShapedContainerBase({
     contentHeight,
     scale,
     dropShadow,
+    resolvedInnerPadTop,
+    resolvedInnerPadBottom,
   ]);
 
   const contourClipId = `contour-clip-${scopeId}`;
@@ -409,10 +432,10 @@ export default function ShapedContainerBase({
       style={{
         minHeight: scaledHostStyle.minHeight,
         ...safePaddingStyle,
-        paddingTop: `${safeInsets.top + scaleCenterPadY}px`,
-        paddingBottom: `${safeInsets.bottom + scaleCenterPadY}px`,
-        paddingLeft: `${safeInsets.left + scaleCenterPadX}px`,
-        paddingRight: `${safeInsets.right + scaleCenterPadX}px`,
+        paddingTop: `${resolvedInnerPadTop + scaleCenterPadY}px`,
+        paddingBottom: `${resolvedInnerPadBottom + scaleCenterPadY}px`,
+        paddingLeft: `${resolvedInnerPadLeft + scaleCenterPadX}px`,
+        paddingRight: `${resolvedInnerPadRight + scaleCenterPadX}px`,
       }}
     >
       <div ref={contentMeasureRef} className="relative z-10 w-full">
@@ -457,6 +480,7 @@ export default function ShapedContainerBase({
             <LiquidGlassContainer
               variant={variant as Presets}
               settings={shapedGlassSettings}
+              minHeight={scaledHostStyle.minHeight}
             >
               {innerSurface}
             </LiquidGlassContainer>

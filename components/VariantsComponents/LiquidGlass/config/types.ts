@@ -24,6 +24,9 @@ export interface LiquidGlassProps {
 
   /** Custom glass settings */
   settings?: DeepPartial<LiquidGlassSettings>;
+
+  /** Optional minimum height override (defaults to "100px" for Containers; pass 0 / "0px" for compact skeletons) */
+  minHeight?: number | string;
 }
 
 /* ───────────── Glass ───────────── */

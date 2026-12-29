@@ -15,6 +15,7 @@ export default function LiquidGlassContainer({
   children,
   variant = 'liquid-glass-1',
   settings,
+  minHeight = '100px',
 }: LiquidGlassProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -25,18 +26,23 @@ export default function LiquidGlassContainer({
 
   const outerStyle: CSSProperties = {
     position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
     width: '100%',
     height: '100%',
-    minHeight: '100px',
+    minHeight,
     borderRadius: "inherit",
   }
 
   const containerStyle: CSSProperties = {
     position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
+    flex: '1 1 auto',
 
     width: '100%',
     height: '100%',
-    minHeight: '100px',
+    minHeight,
 
     borderRadius: "inherit",
 
