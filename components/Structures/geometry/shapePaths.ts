@@ -666,6 +666,10 @@ export function buildChamferPath(
     radii.push(cr);
   }
 
+  const slant = clamp(o.slant, 0, w * 0.35);
+  if (slant) {
+    for (const p of pts) p.x = p.x * (1 - slant / w) + slant * (1 - p.y / h);
+  }
   return buildRoundedPolygonPath(pts, radii);
 }
 

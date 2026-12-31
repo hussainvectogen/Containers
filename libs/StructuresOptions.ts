@@ -140,6 +140,8 @@ export interface ChamferNotchConfig {
 }
 
 export interface ChamferStructureOptions extends StructureBaseOptions {
+  /** Horizontal offset between top and bottom edges in pixels. */
+  slant?: number;
   /** Diagonal cut size in px at top-left corner */
   topLeft?: number;
   /** Diagonal cut size in px at top-right corner */
@@ -316,6 +318,7 @@ export const defaultChamferOptions: Omit<
   "edgeNotch" | "minHeight"
 > & { minHeight?: number | string; edgeNotch?: "none" | EdgeSide } = {
   ...BASE_STRUCTURE_DEFAULTS,
+  slant: 0,
   topLeft: 28,
   topRight: 10,
   bottomRight: 28,

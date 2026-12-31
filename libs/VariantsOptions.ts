@@ -118,6 +118,7 @@ export interface VariantPlasmaOptions {
 }
 
 export interface VariantOptions {
+  gem?: import("../components/VariantsComponents/Gem/material").GemOptions;
   className?: string;
   background?: string;
   color?: string;
@@ -277,6 +278,7 @@ function mergeVariantObjects(
     ...base,
     ...override,
     className: [base.className, override.className].filter(Boolean).join(" "),
+    gem: base.gem || override.gem ? { ...base.gem, ...override.gem } : undefined,
     glow: base.glow || override.glow ? { ...base.glow, ...override.glow } : undefined,
     hover: base.hover || override.hover ? { ...base.hover, ...override.hover } : undefined,
     active: base.active || override.active ? { ...base.active, ...override.active } : undefined,
@@ -293,7 +295,7 @@ function mergeVariantObjects(
   };
 }
 
-function resolveThemedOptions(
+export function resolveThemedOptions(
   options: ThemedVariantOptions | undefined,
   theme: VariantThemeMode,
   _isThemeToggle: boolean,

@@ -373,4 +373,11 @@ export function Container({
   );
 }
 
+export {
+  materials as gemMaterials,
+  gemSettings,
+  type GemOptions,
+  type GemVariant,
+  type GemSettings,
+} from "./components/VariantsComponents/Gem/material";
 export default Container;

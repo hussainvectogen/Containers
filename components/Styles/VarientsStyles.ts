@@ -7,6 +7,11 @@ import * as nc from "./NeonCyberStyles";
 import * as cm from "./ClaymorphismStyles";
 
 export const varientsStylesList = {
+  crystal: { both: "relative isolate", light: "", dark: "" },
+  emerald: { both: "relative isolate", light: "", dark: "" },
+  obsidian: { both: "relative isolate", light: "", dark: "" },
+  rose: { both: "relative isolate", light: "", dark: "" },
+
   "soft-ui-1": su.SoftUi1,
   "soft-ui-2": su.SoftUi2,
   "soft-ui-3": su.SoftUi3,

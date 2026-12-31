@@ -1,6 +1,6 @@
 # @hussainvectogen/containers
 
-A polymorphic, customizable React and Next.js Container component featuring **130 visual variants** across **7 design families**, **7 geometric SVG structures**, **3D optical Liquid Glass**, **GSAP timeline and ScrollTrigger animations**, **particle effects**, **light/dark theme switching**, and **scoped styling overrides**.
+A polymorphic, customizable React and Next.js Container component featuring **134 visual variants** across **8 design families**, **7 geometric SVG structures**, **3D optical Liquid Glass**, **GSAP timeline and ScrollTrigger animations**, **particle effects**, **light/dark theme switching**, and **scoped styling overrides**.
 
 ---
 
@@ -14,7 +14,8 @@ It works out of the box in **React 18**, **React 19**, **Next.js App Router**, *
 
 ## 2. Features
 
-- **130 Built-in Visual Variants** across 7 aesthetic families:
+- **134 Built-in Visual Variants** across 8 aesthetic families:
+  - Gem frames (4): crystal, emerald, obsidian, rose.
   - `liquid-glass-1` .. `liquid-glass-40` (40 presets with 3D depth, refraction, lighting, fog, and specular edges)
   - `soft-ui-1` .. `soft-ui-40` (40 presets)
   - `neomorphism-1` .. `neomorphism-10` (10 presets)
@@ -98,7 +99,7 @@ All props match `ContainerProps` exported from `@hussainvectogen/containers`:
 | --------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `children`            | `ReactNode`                                                                                       | `undefined`                                       | Content rendered inside the container.                                                                                        |
 | `structure`           | `Structure` (`"simple" \| "amoeba" \| "stepped" \| "tab-tick" \| "chamfer" \| "wave" \| "scoop"`) | `"simple"`                                        | Outer geometric silhouette of the container.                                                                                  |
-| `variant`             | `Variant` (130 preset keys, e.g. `"liquid-glass-1"`)                                              | `"soft-ui-1"`                                     | Visual aesthetic preset family and index.                                                                                     |
+| `variant`             | `Variant` (134 preset keys, e.g. `"liquid-glass-1"`)                                              | `"soft-ui-1"`                                     | Visual aesthetic preset family and index.                                                                                     |
 | `theme`               | `"light" \| "dark"`                                                                               | `"light"`                                         | Active visual color theme.                                                                                                    |
 | `isThemeToggle`       | `boolean`                                                                                         | `false`                                           | Enables built-in light/dark toggle control on the container.                                                                  |
 | `scale`               | `number` (`0.5` – `2.5`)                                                                          | `1`                                               | Scales the visual container shell/frame around unscaled `1:1` children.                                                       |
@@ -257,10 +258,11 @@ For **Next.js Pages Router**, `<Container>` works identically without modifying 
 
 ## 10. All Supported Variants
 
-There are **130 built-in variants** in `varientsStylesList`, grouped into **7 families**:
+There are **134 built-in variants** in `varientsStylesList`, grouped into **8 families**:
 
 | Family            | Variant Keys                            | Count | Visual Style Summary                                                                                                                         |
 | ----------------- | --------------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Gem frames** | `crystal`, `emerald`, `obsidian`, `rose` | 4 | Faceted contour with pointer lighting and transparent center |
 | **Liquid Glass**  | `liquid-glass-1` to `liquid-glass-40`   | 40    | Multi-layered 3D optical glass with bezel refraction, animated fog, surface lighting, edge bevel, and center dome/cavity/caustic/sheen depth |
 | **Soft UI**       | `soft-ui-1` to `soft-ui-40`             | 40    | Soft tactile elevation surfaces with light/dark palette pairs                                                                                |
 | **Neomorphism**   | `neomorphism-1` to `neomorphism-10`     | 10    | Extruded and debossed tactile soft-shadow surfaces                                                                                           |
@@ -269,7 +271,41 @@ There are **130 built-in variants** in `varientsStylesList`, grouped into **7 fa
 | **Neon Cyber**    | `neon-cyber-1` to `neon-cyber-10`       | 10    | Cybernetic neon border beams, edge glow, and high-contrast sci-fi accents                                                                    |
 | **Claymorphism**  | `claymorphism-1` to `claymorphism-10`   | 10    | Inflated 3D clay surfaces with inner highlights and soft outer depth shadows                                                                 |
 
-You can enumerate all 130 variant keys at runtime via `Object.keys(varientsStylesList)`.
+You can enumerate all 134 variant keys at runtime via `Object.keys(varientsStylesList)`.
+
+### Gem frames
+
+Use `crystal`, `emerald`, `obsidian`, or `rose` with any structure. The demo at
+`/builder/gems` uses a notched chamfer, a regular chamfer, a slanted chamfer and a raised tab.
+
+```tsx
+<Container
+  variant="obsidian"
+  structure="chamfer"
+  structureOptions={{ chamfer: {
+    slant: 48, topLeft: 0, bottomLeft: 0, topRight: 0, bottomRight: 0,
+    cornerRounding: 0,
+  } }}
+  variantOptions={{ gem: {
+    borderWidth: 16, depth: 8, fillOpacity: 0.15,
+    lighting: true, lightIntensity: 1, lightAngle: 225, mouseTracking: true,
+    reflections: true, glow: true, glowColor: "#9045ff", glowIntensity: 0.75,
+    facetDensity: 0.8,
+  } }}
+>
+  Content
+</Container>
+```
+
+The center defaults to clear. Set `transparent: false` for solid fill or supply
+`fillOpacity` (0–1) to override either mode. Simple frames reserve the border
+width plus 12px per side by default. Shaped frames add the border to the
+structure's safe insets. Use `innerStyle.padding` for custom spacing, subject
+to the minimum clearance for shaped frames. Themed overrides merge per
+property under `variantOptions.both.gem`, `light.gem` and `dark.gem`.
+
+The renderer shades the contour on a 2D canvas. Depth controls the bevel
+shading. Pointer tracking respects the reduced motion preference.
 
 ---
 
@@ -588,7 +624,7 @@ console.log(CONTAINER_CONFIG_SPEC.scale); // schema metadata for scale (0.5..2.5
 | Export                       | Kind                            | Description                                                                                                      |
 | ---------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `Container` (also `default`) | Component                       | Main polymorphic container component accepting `ContainerProps`.                                                 |
-| `varientsStylesList`         | Object (`Record<Variant, ...>`) | Map of all 130 built-in variant style definitions.                                                               |
+| `varientsStylesList`         | Object (`Record<Variant, ...>`) | Map of all 134 built-in variant style definitions.                                                               |
 | `defaultStructureOptions`    | Object                          | Default configurations for `amoeba`, `stepped`, `tab-tick`, `chamfer`, `wave`, and `scoop`.                      |
 | `resolveVariantOptions`      | Function                        | Resolves `ThemedVariantOptions` and theme mode into scoped CSS className and cssText (`ResolvedVariantOptions`). |
 | `LiquidGlassPresets`         | Object                          | Map of all 40 Liquid Glass optical presets (`liquid-glass-1`..`40`).                                             |

@@ -3,7 +3,9 @@ import { SimpleContainerProps } from "../../types";
 import { varientsStylesList } from "../Styles/VarientsStyles";
 import LiquidGlassContainer from "../VariantsComponents/LiquidGlass/LiquidGlassContainer";
 import { Presets } from "../VariantsComponents/LiquidGlass/config/presets";
-import { resolveVariantOptions } from "../../libs/VariantsOptions";
+import { GemFrame } from "../VariantsComponents/Gem/GemFrame";
+import { gemSettings } from "../VariantsComponents/Gem/material";
+import { resolveThemedOptions, resolveVariantOptions } from "../../libs/VariantsOptions";
 
 export default function SimpleContainer({
   children,
@@ -35,6 +37,9 @@ export default function SimpleContainer({
     [variantOptions, theme, isThemeToggle, scopeId],
   );
 
+  const gem = useMemo(() => gemSettings(variant,
+    resolveThemedOptions(variantOptions, theme, isThemeToggle).gem
+  ), [variant, variantOptions, theme, isThemeToggle]);
   const isLiquidGlass = variant.startsWith("liquid-glass");
 
   const combinedClassName = [
@@ -87,11 +92,14 @@ export default function SimpleContainer({
         style={{
           ...importantVarientsStyles,
           ...importantStructureStyles,
+          ...(gem && { position: "relative", isolation: "isolate", boxSizing: "border-box",
+            padding: gem.width + 12, borderRadius: 20, minHeight: gem.width * 2 + 32 }),
           display: innerStyle?.display ?? "grid",
           gridTemplateColumns: "minmax(0, 1fr)",
           ...(isLiquidGlass ? outerInnerStyle : innerStyle),
         }}
       >
+        {gem && <GemFrame settings={gem} />}
         {isLiquidGlass ? (
           <LiquidGlassContainer
             variant={variant as Presets}

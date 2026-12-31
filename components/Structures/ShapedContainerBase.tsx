@@ -10,7 +10,9 @@ import {
 } from "../VariantsComponents/LiquidGlass/config/presets";
 import { mergeEdgeSettings } from "../VariantsComponents/LiquidGlass/components/edge";
 import { useElementSize } from "../VariantsComponents/LiquidGlass/hooks/useElementSize";
-import { resolveVariantOptions } from "../../libs/VariantsOptions";
+import { GemFrame } from "../VariantsComponents/Gem/GemFrame";
+import { gemSettings } from "../VariantsComponents/Gem/material";
+import { resolveThemedOptions, resolveVariantOptions } from "../../libs/VariantsOptions";
 import type { Variant } from "../Styles/VarientsStyles";
 import type { ThemedVariantOptions } from "../../libs/VariantsOptions";
 import type {
@@ -226,6 +228,9 @@ export default function ShapedContainerBase({
     variant.startsWith("plasma") || variant.startsWith("neon-cyber");
   const isClayOrNeo =
     variant.startsWith("claymorphism") || variant.startsWith("neomorphism");
+  const gem = useMemo(() => gemSettings(variant,
+    resolveThemedOptions(variantOptions, theme, isThemeToggle).gem
+  ), [variant, variantOptions, theme, isThemeToggle]);
   const isLiquidGlass = variant.startsWith("liquid-glass");
 
   // Resolve real Liquid Glass Edge settings for our contour-following 3D bevel SVG,
@@ -337,19 +342,19 @@ export default function ShapedContainerBase({
 
   const userPadBase = parsePxValue(innerStyle?.padding) ?? 0;
   const resolvedInnerPadTop = Math.max(
-    safeInsets.top,
+    safeInsets.top + (gem ? gem.width : 0),
     parsePxValue(innerStyle?.paddingTop) ?? userPadBase,
   );
   const resolvedInnerPadRight = Math.max(
-    safeInsets.right,
+    safeInsets.right + (gem ? gem.width : 0),
     parsePxValue(innerStyle?.paddingRight) ?? userPadBase,
   );
   const resolvedInnerPadBottom = Math.max(
-    safeInsets.bottom,
+    safeInsets.bottom + (gem ? gem.width : 0),
     parsePxValue(innerStyle?.paddingBottom) ?? userPadBase,
   );
   const resolvedInnerPadLeft = Math.max(
-    safeInsets.left,
+    safeInsets.left + (gem ? gem.width : 0),
     parsePxValue(innerStyle?.paddingLeft) ?? userPadBase,
   );
 
@@ -457,8 +462,9 @@ export default function ShapedContainerBase({
         ref={hostRef}
         data-container-structure={structure}
         data-structure-scale={scale}
-        style={scaledHostStyle}
+        style={gem ? { ...scaledHostStyle, isolation: "isolate", filter: undefined } : scaledHostStyle}
       >
+        {gem && svgPath && <GemFrame settings={gem} path={svgPath} />}
         <div
           ref={clippedRef}
           data-structure-scope={scopeId}
@@ -489,7 +495,7 @@ export default function ShapedContainerBase({
           )}
 
           {/* Contour-clipped SVG 3D Edge, Plasma/Neon Ring & Volumetric Bevel */}
-          {(rimEnabled || specularEnabled || isLiquidGlass || isPlasmaOrCyber) &&
+          {!gem && (rimEnabled || specularEnabled || isLiquidGlass || isPlasmaOrCyber) &&
           svgPath ? (
             <svg
               aria-hidden="true"

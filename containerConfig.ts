@@ -237,7 +237,7 @@ export const CONTAINER_CONFIG_SPEC = {
     valueType: "enum",
     options: Object.keys(varientsStylesList),
     default: "soft-ui-8",
-    description: "Visual style preset across Soft UI (1-40), Liquid Glass (1-40), Neomorphism (1-10), Minimal Clean (1-10), Plasma (1-10), Neon Cyber (1-10), and Claymorphism (1-10).",
+    description: "Visual style preset across Gem (crystal, emerald, obsidian, rose), Soft UI (1-40), Liquid Glass (1-40), Neomorphism (1-10), Minimal Clean (1-10), Plasma (1-10), Neon Cyber (1-10), and Claymorphism (1-10).",
   },
 
   theme: {
@@ -364,6 +364,26 @@ export const CONTAINER_CONFIG_SPEC = {
     supportsThemed: true,
     description: "Scoped CSS overrides for glows, hovers, pseudo-elements (`::before`/`::after`), and plasma rings (`VariantOptions` or `{ both, light, dark }`).",
     fields: {
+      gem: {
+        inputType: "object",
+        valueType: "object",
+        description: "Faceted 2D canvas gem frame settings for `crystal`, `emerald`, `obsidian`, and `rose` variants.",
+        fields: {
+          borderWidth: sliderField("Inward beveled gem rim width.", 1, 48, 1, 16, "px"),
+          depth: sliderField("Facet bevel depth shading.", 0, 24, 1, 8, "px"),
+          transparent: boolField("Keep center transparent unless `fillOpacity` is explicitly set.", true),
+          fillOpacity: sliderField("Explicit interior fill opacity (defaults to 0 when transparent, 1 otherwise).", 0, 1, 0.05, 0),
+          lighting: boolField("Enable directional lighting across bevel facets.", true),
+          lightIntensity: sliderField("Directional specular highlight strength.", 0, 2, 0.05, 1),
+          lightAngle: sliderField("Resting light direction angle.", 0, 360, 1, 225, "deg"),
+          mouseTracking: boolField("Track pointer angle dynamically for live lighting highlights.", true),
+          reflections: boolField("Render specular corner glints and internal facet reflections.", true),
+          glow: boolField("Enable outer contour bloom glow.", true),
+          glowColor: colorField("Glow tint override (defaults by variant: crystal #8ccaff, emerald #00ef88, obsidian #9045ff, rose #ff78ad)."),
+          glowIntensity: sliderField("Contour glow intensity (variant defaults: crystal 0.7, emerald 1, obsidian 0.75, rose 1).", 0, 2, 0.05, 1),
+          facetDensity: sliderField("Subdivision cut density (variant defaults: crystal 1.2, emerald 0.45, obsidian 0.8, rose 1.4).", 0.2, 3, 0.05, 1.2),
+        },
+      },
       className: { inputType: "text", valueType: "string", description: "Extra scoped utility classes." },
       background: { inputType: "text", valueType: "string", description: "Root background override." },
       color: colorField("Text color override."),
@@ -582,6 +602,7 @@ export const CONTAINER_CONFIG_SPEC = {
         description: "Multi-corner beveled cuts with multi-side positioned & curved HUD edge notches.",
         fields: {
           ...COMMON_STRUCTURE_CONTOUR_FIELDS,
+          slant: sliderField("Horizontal offset between top and bottom.", 0, 120, 1, 0, "px"),
           topLeft: sliderField("Top-left chamfer cut.", 0, 120, 2, defaultStructureOptions.chamfer.topLeft, "px"),
           topRight: sliderField("Top-right chamfer cut.", 0, 120, 2, defaultStructureOptions.chamfer.topRight, "px"),
           bottomRight: sliderField("Bottom-right chamfer cut.", 0, 120, 2, defaultStructureOptions.chamfer.bottomRight, "px"),

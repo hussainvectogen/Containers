@@ -232,9 +232,9 @@ export function computeSafeContentInsets(
 
     return {
       top: Math.max(safeH, base, cornerMaxTop, depth("top")),
-      right: Math.max(safeW, base, cornerMaxRight, depth("right")),
+      right: Math.max(safeW, base, cornerMaxRight, depth("right")) + Math.max(0, o.slant),
       bottom: Math.max(safeH, base, cornerMaxBot, depth("bottom")),
-      left: Math.max(safeW, base, cornerMaxLeft, depth("left")),
+      left: Math.max(safeW, base, cornerMaxLeft, depth("left")) + Math.max(0, o.slant),
     };
   }
 
