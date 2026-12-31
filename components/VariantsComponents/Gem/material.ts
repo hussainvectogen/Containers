@@ -12,13 +12,13 @@ export const materials = {
     power: 1,
   },
   obsidian: {
-    colors: ["#050411", "#181428", "#50486b", "#e4dfff"],
+    colors: ["#050411", "#181428", "#3a3552", "#e4dfff"],
     glow: "#9045ff",
     density: 0.65,
     power: 0.75,
   },
   rose: {
-    colors: ["#822955", "#da699b", "#ffaccd", "#fff0f3"],
+    colors: ["#a14970", "#e484af", "#ffaccd", "#fff0f3"],
     glow: "#ff78ad",
     density: 1.25,
     power: 1,
@@ -69,4 +69,3 @@ export function gemSettings(key: string, options: GemOptions = {}) {
   };
 }
 export type GemSettings = NonNullable<ReturnType<typeof gemSettings>>;
-

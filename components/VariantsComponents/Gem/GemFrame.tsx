@@ -31,6 +31,7 @@ export function GemFrame({
   useLayoutEffect(() => {
     const canvas = ref.current!;
     const host = canvas.parentElement!.parentElement!;
+    if (!settings.track || !settings.light) pointer.current = null;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     let frame = 0;
@@ -64,7 +65,8 @@ export function GemFrame({
           vertices,
           settings,
           border,
-          pointer.current ?? settings.angle, cuts,
+          pointer.current ?? settings.angle,
+          cuts,
         );
       };
       draw();
@@ -127,4 +129,3 @@ export function GemFrame({
     </div>
   );
 }
-
